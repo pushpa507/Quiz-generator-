@@ -9,7 +9,7 @@ load_dotenv()
 
 st.set_page_config(page_title="AI Quiz Generator", page_icon="🧠", layout="centered")
 st.title("🧠 AI Quiz Generator")
-st.caption("Powered by Groq Free Tier (`llama-3.1-8b-instant`)")
+st.caption("Powered by Groq (`openai/gpt-oss-120b`)")
 
 # Sidebar for API Key and Quiz Settings
 with st.sidebar:
@@ -21,14 +21,15 @@ with st.sidebar:
         help="Get a free API key at console.groq.com",
     )
     model_choice = st.selectbox(
-        "Free Model",
+        "Model",
         options=[
-            "llama-3.1-8b-instant",
-            "llama-3.3-70b-versatile",
+            "openai/gpt-oss-120b",
             "openai/gpt-oss-20b",
+            "llama-3.3-70b-versatile",
+            "llama-3.1-8b-instant",
         ],
         index=0,
-        help="llama-3.1-8b-instant offers the highest free daily request limit.",
+        help="Using openai/gpt-oss-120b by default.",
     )
     difficulty = st.selectbox("Difficulty", ["Easy", "Medium", "Hard"], index=1)
     num_questions = st.slider("Number of Questions", min_value=3, max_value=10, value=5)
